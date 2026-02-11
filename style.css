@@ -1,0 +1,788 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --red: #c0392b;
+  --red-dark: #96281b;
+  --red-light: #e74c3c;
+  --gold: #f1c40f;
+  --gold-dark: #d4ac0d;
+  --gold-light: #fad7a0;
+  --cream: #fef9ec;
+  --text-dark: #2c1810;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Be Vietnam Pro", sans-serif;
+  background: var(--red-dark);
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Animated background */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 20% 20%,
+    #8b0000 0%,
+    #c0392b 40%,
+    #96281b 100%
+  );
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(241, 196, 15, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(241, 196, 15, 0.08) 0%,
+      transparent 50%
+    );
+}
+
+/* Falling petals */
+.petal {
+  position: fixed;
+  font-size: 18px;
+  animation: fall linear infinite;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Floating lanterns */
+.lantern {
+  position: fixed;
+  font-size: 28px;
+  animation: float-lantern ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes float-lantern {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Main container */
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 40px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 32px 0 20px;
+  width: 100%;
+}
+
+.year-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--text-dark);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba(241, 196, 15, 0.4);
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 10vw, 52px);
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow:
+    0 0 30px rgba(241, 196, 15, 0.5),
+    2px 2px 0 var(--red-dark);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.emoji-row {
+  font-size: 24px;
+  letter-spacing: 4px;
+  margin: 10px 0 0;
+}
+
+/* Card wrapper */
+.card-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* Info text */
+.info-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+/* Scratch card */
+.scratch-card-container {
+  width: 100%;
+  max-width: 340px;
+  perspective: 1000px;
+}
+
+.scratch-card {
+  width: 100%;
+  background: linear-gradient(145deg, #fef9ec, #faf0d7);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 3px var(--gold),
+    0 0 0 6px rgba(241, 196, 15, 0.2);
+  position: relative;
+}
+
+/* Card top band */
+.card-top {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+}
+
+.card-top-text {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.card-top-icons {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* Scratch area */
+.scratch-area {
+  padding: 20px;
+  position: relative;
+}
+
+.prize-hidden {
+  text-align: center;
+  padding: 12px 0 8px;
+}
+
+.prize-hint {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Canvas container */
+.canvas-container {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.prize-reveal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(145deg, #fff8e7, #fef0d0);
+  border-radius: 14px;
+  gap: 6px;
+  min-height: 130px;
+  position: relative;
+}
+
+.prize-reveal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(241, 196, 15, 0.05) 10px,
+    rgba(241, 196, 15, 0.05) 20px
+  );
+  border-radius: 14px;
+}
+
+.prize-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #b7800a;
+  position: relative;
+}
+
+.prize-amount {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 12vw, 52px);
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 2px 2px 0 rgba(192, 57, 43, 0.15);
+  line-height: 1;
+  position: relative;
+}
+
+.prize-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b7800a;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+canvas#scratch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  touch-action: none;
+}
+
+/* Progress bar */
+.progress-area {
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-bar {
+  height: 4px;
+  background: #e0d5c5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+/* Card bottom */
+.card-bottom {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.card-bottom-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  opacity: 0.7;
+}
+
+/* Result overlay */
+.result-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.result-overlay.show {
+  display: flex;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.result-card {
+  background: linear-gradient(145deg, #fef9ec, #faf0d7);
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 3px var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(241, 196, 15, 0.1) 0%,
+    transparent 60%
+  );
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.result-emoji {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  animation: bounce 0.6s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+.result-congrats {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--red);
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.result-msg {
+  font-size: 13px;
+  color: #8b6f47;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.result-prize-box {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(192, 57, 43, 0.4);
+}
+
+.result-prize-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(241, 196, 15, 0.7);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.result-prize-amount {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+  line-height: 1;
+}
+
+.result-prize-unit {
+  font-size: 14px;
+  color: rgba(241, 196, 15, 0.8);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.btn-close {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: var(--gold);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(192, 57, 43, 0.4);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.btn-close:active {
+  transform: scale(0.97);
+}
+
+/* Already scratched */
+.used-banner {
+  display: none;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(241, 196, 15, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 340px;
+}
+
+.used-banner.show {
+  display: block;
+}
+
+.used-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.used-title {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+/* Confetti burst */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 200;
+  animation: confetti-fall 2s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotateZ(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(90vh) rotateZ(720deg);
+    opacity: 0;
+  }
+}
+
+/* Admin panel */
+.admin-toggle {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(241, 196, 15, 0.3);
+  color: rgba(241, 196, 15, 0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.admin-toggle:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--gold);
+}
+
+.admin-panel {
+  display: none;
+  position: fixed;
+  bottom: 64px;
+  right: 16px;
+  z-index: 50;
+  background: rgba(20, 5, 5, 0.95);
+  border: 1px solid rgba(241, 196, 15, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+  width: 260px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.admin-panel.show {
+  display: block;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+}
+
+.admin-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(241, 196, 15, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #fff;
+  font-size: 13px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: var(--gold);
+}
+
+.admin-btn {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--text-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.prizes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.prize-tag {
+  background: rgba(241, 196, 15, 0.1);
+  border: 1px solid rgba(241, 196, 15, 0.3);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prize-tag button {
+  background: none;
+  border: none;
+  color: rgba(241, 196, 15, 0.6);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+.admin-reset {
+  background: rgba(192, 57, 43, 0.3);
+  border: 1px solid rgba(192, 57, 43, 0.4);
+  color: #ff7f7f;
+  border-radius: 8px;
+  padding: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.admin-stats {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Shine effect on card */
+.card-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: skewX(-15deg);
+  animation: shine 4s ease infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  30% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+/* Mobile-specific */
+@media (max-width: 380px) {
+  .title {
+    font-size: 34px;
+  }
+  .prize-amount {
+    font-size: 36px;
+  }
+  .result-prize-amount {
+    font-size: 36px;
+  }
+}
+
+/* Touch feedback */
+.canvas-container:active {
+  cursor: crosshair;
+}
