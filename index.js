@@ -1,7 +1,7 @@
-const DEFAULT_PRIZES = [20000, 30000, 50000];
+const DEFAULT_PRIZES = [5000, 10000, 20000, 30000, 50000];
 const SESSION_KEY = "lixi_tet_2025_used";
 const PRIZES_KEY = "lixi_tet_2025_prizes";
-const REVEAL_THRESHOLD = 0.55; // 55% scratched = auto reveal
+const REVEAL_THRESHOLD = 0.45; // 55% scratched = auto reveal
 
 let prizes = JSON.parse(localStorage.getItem(PRIZES_KEY)) || [
   ...DEFAULT_PRIZES,
@@ -109,14 +109,15 @@ function getPos(e) {
 }
 
 function scratch(x, y) {
+  ctx.globalAlpha = 0.35; // Mỗi lần cào chỉ xóa 35%, cần cào 3-4 lần
   ctx.beginPath();
-  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.arc(x, y, 8, 0, Math.PI * 2);
   ctx.fill();
   if (lastX !== undefined) {
     ctx.beginPath();
     ctx.moveTo(lastX, lastY);
     ctx.lineTo(x, y);
-    ctx.lineWidth = 44;
+    ctx.lineWidth = 16;
     ctx.lineCap = "round";
     ctx.stroke();
   }
@@ -130,7 +131,8 @@ function updateProgress() {
   const pixels = imageData.data;
   let cleared = 0;
   for (let i = 3; i < pixels.length; i += 4) {
-    if (pixels[i] === 0) cleared++;
+    // Đếm cả pixels gần như trong suốt (alpha < 128)
+    if (pixels[i] < 128) cleared++;
   }
   const total = pixels.length / 4;
   scratchedPercent = cleared / total;
@@ -216,7 +218,7 @@ function launchConfetti() {
 // FLOATING DECORATIONS
 // ============================================
 function createDecorations() {
-  const petals = ["🌸", "🌺", "🌼", "✨", "⭐", "🎋"];
+  const petals = ["🌸", "🌺", "🌼", "✨", "⭐", "🎋", "🏇", "🐴", "🐎"];
   const count = 8;
 
   for (let i = 0; i < count; i++) {
@@ -227,7 +229,7 @@ function createDecorations() {
       left: ${Math.random() * 100}%;
       animation-duration: ${5 + Math.random() * 8}s;
       animation-delay: ${Math.random() * 8}s;
-      font-size: ${12 + Math.random() * 12}px;
+      font-size: ${20 + Math.random() * 20}px;
     `;
     document.querySelector(".bg").appendChild(el);
   }
@@ -242,7 +244,7 @@ function createDecorations() {
       top: ${5 + Math.random() * 15}%;
       animation-duration: ${3 + Math.random() * 2}s;
       animation-delay: ${Math.random() * 2}s;
-      font-size: ${22 + Math.random() * 12}px;
+      font-size: ${32 + Math.random() * 20}px;
     `;
     document.querySelector(".bg").appendChild(el);
   }
